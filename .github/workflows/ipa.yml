@@ -8,7 +8,7 @@ permissions:
 jobs:
   ipa:
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 240
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app
     steps:
@@ -29,8 +29,8 @@ jobs:
           xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/DD" \
             COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-scope-threshold=20000000 -Xfrontend -solver-memory-threshold=4000000000' \
-            -IDEBuildingContinueBuildingAfterErrors=YES build
+            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-scope-threshold=5000000 -Xfrontend -warn-long-expression-type-checking=15000 -Xfrontend -solver-memory-threshold=4000000000' \
+            -IDEBuildingContinueBuildingAfterErrors=YES -showBuildTimingSummary build
       - name: Package the IPA
         run: |
           set -eu
