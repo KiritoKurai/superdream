@@ -1,0 +1,47 @@
+name: Unsigned IPA
+on:
+  push:
+    branches: [idroid-ipa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Prepare the device build
+        run: |
+          set -eu
+          command -v cmake || brew install cmake
+          command -v xcodegen || brew install xcodegen
+          xcrun --sdk iphoneos metal --version || xcodebuild -downloadComponent MetalToolchain
+          ./setup phone
+          xcodebuild -project ios/superdream.xcodeproj -list
+      - name: Build without signing
+        run: |
+          set -eu
+          xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/DD" \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package the IPA
+        run: |
+          set -eu
+          products="$RUNNER_TEMP/DD/Build/Products/Release-iphoneos"
+          ls -la "$products"
+          test -d "$products/superdream.app"
+          mkdir -p "$RUNNER_TEMP/out/Payload"
+          ditto "$products/superdream.app" "$RUNNER_TEMP/out/Payload/superdream.app"
+          cd "$RUNNER_TEMP/out"
+          zip -qry superdream-unsigned.ipa Payload
+          shasum -a 256 superdream-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: superdream-unsigned-ipa
+          path: ${{ runner.temp }}/out/superdream-unsigned.ipa
+          if-no-files-found: error
