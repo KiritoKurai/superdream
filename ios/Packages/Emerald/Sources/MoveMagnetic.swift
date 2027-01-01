@@ -62,7 +62,8 @@ extension BattleBeat {
     let back = timeline.envelope(.hit, 0, 5, 6, 15)
     let settle = timeline.envelope(.hit, 9, 18, 19, 33)
     let pitch = 0.17 * low - 0.23 * wind + 0.27 * snap - 0.15 * kick
-    p.position += forward * (-0.18 * wind + 0.21 * snap - 0.11 * kick + 0.085 * aim)
+    let advance65: Float = -0.18 * wind + 0.21 * snap - 0.11 * kick + 0.085 * aim
+    p.position += forward * advance65
     p.position += forward * (0.059 * check - 0.13 * back + 0.047 * settle)
     p.yaw += side * (0.37 * wind - 0.15 * snap + 0.11 * kick - 0.068 * back)
     p.tilt += pitch + 0.096 * check - 0.18 * back + 0.13 * settle
@@ -122,7 +123,8 @@ extension BattleBeat {
       rock += (i == 1 ? -1 : 1) * (tap - 0.53 * recoil)
     }
     let lean = 0.18 * breathe - 0.13 * rise + 0.21 * pulse - 0.055 * answer
-    p.position += forward * (0.13 * rise - 0.071 * breathe + 0.08 * pulse - 0.067 * answer)
+    let advance125: Float = 0.13 * rise - 0.071 * breathe + 0.08 * pulse - 0.067 * answer
+    p.position += forward * advance125
     p.position += V2(forward.y, -forward.x) * (0.091 * rock)
     p.yaw += 0.18 * breathe - 0.26 * rock + 0.082 * drop
     p.tilt += lean + 0.099 * drop

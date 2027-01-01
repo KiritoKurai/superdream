@@ -81,7 +81,8 @@ extension BattleBeat {
         let jab = timeline.envelope(.hit, 0, 5, 6, 20)
         let catchFoot = timeline.envelope(.hit, 6, 10, 11, 19)
         let rock = timeline.envelope(.hit, 13, 20, 21, 31)
-        p.position += forward * (-0.09 * aim - 0.10 * raise + 0.28 * jab - 0.058 * rock)
+        let advance84: Float = -0.09 * aim - 0.10 * raise + 0.28 * jab - 0.058 * rock
+        p.position += forward * advance84
         p.tilt += pitch + 0.16 * jab - 0.08 * rock
         p.yaw += 0.24 * cock - 0.19 * raise + 0.09 * rock
         // Rock about the rear contact patch as the head comes up.

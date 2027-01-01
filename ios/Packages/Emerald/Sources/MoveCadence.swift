@@ -66,8 +66,8 @@ extension BattleBeat {
         let release = 1 - smooth(impact, 0, 17)
         let recoil = timeline.envelope(.hit, 0, 6, 7, 23)
         let catchFoot = timeline.envelope(.hit, 8, 19, 20, 36)
-        p.position +=
-          forward * ((0.19 * voice - 0.16 * arch - 0.07 * load) * release - 0.17 * recoil)
+        let advance69: Float = (0.19 * voice - 0.16 * arch - 0.07 * load) * release - 0.17 * recoil
+        p.position += forward * advance69
         p.tilt =
           (0.31 * load - 0.33 * arch + 0.17 * voice) * release - 0.19 * recoil + 0.09 * catchFoot
         p.action.x = 0.27 * load * release + 0.14 * catchFoot

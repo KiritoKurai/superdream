@@ -96,7 +96,8 @@ extension BattleBeat {
     let pitch = 0.19 * dip - 0.26 * arch + 0.16 * catchFoot - 0.08 * guide
     let bank = -0.135 * dip + 0.16 * bound + 0.054 * rock - 0.11 * chop
     let flank = V2(forward.y, -forward.x)
-    p.position += forward * (-0.09 * dip + 0.17 * bound + 0.12 * guide + 0.20 * chop)
+    let advance99: Float = -0.09 * dip + 0.17 * bound + 0.12 * guide + 0.20 * chop
+    p.position += forward * advance99
     p.position += flank * (0.088 * dip - 0.102 * bound + 0.058 * back)
     p.yaw += 0.39 * dip - 0.34 * bound + 0.07 * rock - 0.22 * chop + 0.14 * back
     p.tilt += pitch + 0.32 * chop - 0.17 * back + 0.085 * set
@@ -128,8 +129,8 @@ extension BattleBeat {
     let bank = 0.066 * fill - 0.045 * drive + 0.044 * breathe - 0.054 * last
     // Keep some of the backward travel through the drive. This leaves
     // room to advance even the third ring from the longer foe socket.
-    p.position +=
-      forward * (-0.27 * fill - 0.084 * drive - 0.041 * kick - 0.36 * skid + 0.11 * last)
+    let advance131: Float = -0.27 * fill - 0.084 * drive - 0.041 * kick - 0.36 * skid + 0.11 * last
+    p.position += forward * advance131
     p.tilt += pitch + 0.095 * last - 0.077 * step + 0.057 * heel
     p.yaw += -0.20 * fill + 0.105 * drive - 0.047 * kick + 0.082 * step
     // Rock off the tail on the intake, then transfer the pivot forward

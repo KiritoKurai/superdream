@@ -392,7 +392,9 @@ enum ShuppetRig {
       tongue.lift += 61 * whip
       tongue.long += 0.35 * whip
       tongue.side += 15 * whip
-      shut += SIMD2(repeating: 0.33 * brace + 1.1 * dent + 0.9 * whip + 0.5 * flop * alive) + SIMD2(0.85, 0.6) * fear
+      let shutAmount: Float = 0.33 * brace + 1.1 * dent + 0.9 * whip + 0.5 * flop * alive
+      let shutFear: SIMD2<Float> = SIMD2<Float>(0.85, 0.6) * fear
+      shut += SIMD2<Float>(repeating: shutAmount) + shutFear
       glare -= 15 * max(whip, fear)
       flare += -7 * brace - 11 * fear + 17 * dent
       spin -= 25 * whip * alive

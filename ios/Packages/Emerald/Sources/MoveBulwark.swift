@@ -557,7 +557,9 @@ extension BattleInk {
       for (n, b) in Bulwark.blows.enumerated() {
         let u = (c.age - (b - 17)) / 17
         guard u > 0, c.age < b + 7 else { continue }
-        let bend = near * (0.26 * Float(n - 1)) + up * (0.20 * Float(1 - abs(n - 1)) - 0.05)
+        let bendRise: Float = 0.20 * Float(1 - abs(n - 1)) - 0.05
+        let bendReach: Float = 0.26 * Float(n - 1)
+        let bend: V = near * bendReach + up * bendRise
         let run = min(1, u)
         let p = plate + axis * (0.24 + 1.02 * (1 - run * run)) + bend * (1 - run)
         let flat = smooth(c.age, b - 1, b + 4), fade = 1 - smooth(c.age, b + 1, b + 7)

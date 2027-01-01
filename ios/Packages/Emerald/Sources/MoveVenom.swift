@@ -292,7 +292,10 @@ private struct Goo {
     let sun = smooth(dot(n, light), -0.48, 0.92)
     var rgb = deep + (body - deep) * (0.10 + 0.90 * sun)
     // Thin edges let the light through. An oil film turns with the normal.
-    rgb += glow * (0.40 * rim * (0.35 + 0.65 * sun) * (1 - 0.65 * max(0, n.y)))
+    let glowA: Float = 0.35 + 0.65 * sun
+    let glowB: Float = 1 - 0.65 * max(0, n.y)
+    let glowAmount: Float = 0.40 * rim * glowA * glowB
+    rgb += glow * glowAmount
     let oil = 0.5 + 0.5 * sin(7.4 * n.y + 4.6 * n.x + 2.1 * n.z)
     rgb += acid * (0.20 * oil * oil * rim)
     rgb += V(0.008, 0.018, 0.002) * max(0, -n.y)

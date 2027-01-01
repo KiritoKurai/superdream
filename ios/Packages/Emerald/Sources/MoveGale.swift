@@ -75,7 +75,8 @@ extension BattleBeat {
         let press = smooth(t, 74, 108) * (1 - smooth(h, 7, 32)) * galeHold(age)
         let hover = press * sin((t - 87) * 0.17)
         let land = timeline.envelope(.hit, 25, 31, 32, 37) * smooth(age, 48, 87)
-        p.position += forward * (0.18 * sweep - 0.14 * rise + 0.09 * flick + 0.39 * press)
+        let advance78: Float = 0.18 * sweep - 0.14 * rise + 0.09 * flick + 0.39 * press
+        p.position += forward * advance78
         p.tilt = 0.14 * load - 0.18 * rise + 0.48 * sweep + 0.29 * flick + 0.11 * press
         p.yaw += 0.26 * rise - 0.45 * sweep - 0.21 * flick + 0.06 * hover
         p.lift = 0.41 * rise - 0.18 * sweep + 0.043 * flick + 0.087 * press + 0.023 * hover

@@ -52,7 +52,8 @@ extension BattleBeat {
         let stride = timeline.envelope(.announce, 45, 90, 220, 260) * (1 - smooth(h, 12, 30))
         let release = timeline.envelope(.hit, 0, 6, 7, 18)
         let catchWeight = timeline.envelope(.hit, 10, 18, 20, 32)
-        p.position += forward * (-0.085 * gather + 0.41 * stride + 0.06 * cast - 0.05 * release)
+        let advance55: Float = -0.085 * gather + 0.41 * stride + 0.06 * cast - 0.05 * release
+        p.position += forward * advance55
         p.tilt = -0.14 * gather + 0.19 * cast - 0.085 * hold - 0.21 * release + 0.09 * catchWeight
         p.yaw += 0.32 * gather - 0.18 * cast + 0.12 * release
         p.lift = 0.045 * gather + 0.14 * cast + 0.03 * hold + 0.067 * release + 0.074 * catchWeight
