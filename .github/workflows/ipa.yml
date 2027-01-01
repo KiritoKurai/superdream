@@ -1,7 +1,7 @@
 name: Unsigned IPA (Xcode 26)
 on:
   push:
-    branches: [idroid-ipa-xcode26]
+    branches: [idroid-ipa-parallel]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,9 +26,9 @@ jobs:
       - name: Build without signing
         run: |
           set -eu
-          xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release \
+          sysctl -n hw.ncpu hw.memsize; xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/DD" \
-            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-scope-threshold=5000000 -Xfrontend -warn-long-expression-type-checking=15000 -Xfrontend -solver-memory-threshold=4000000000' \
             -IDEBuildingContinueBuildingAfterErrors=YES -showBuildTimingSummary build
       - name: Package the IPA
