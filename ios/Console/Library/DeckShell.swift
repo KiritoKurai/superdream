@@ -366,11 +366,12 @@ public final class DeckShell: UIView {
   private var lastPulse: CFTimeInterval = 0
 
   private func prepareCase() {
-    housing.colors = [0x24163c, 0x462771, 0x241642, 0x190e2d].map { value in
-      UIColor(
-        red: CGFloat(value >> 16) / 255, green: CGFloat((value >> 8) & 255) / 255,
-        blue: CGFloat(value & 255) / 255, alpha: 1
-      ).cgColor
+    let tones: [Int] = [0x24163c, 0x462771, 0x241642, 0x190e2d]
+    housing.colors = tones.map { (value: Int) -> CGColor in
+      let red = CGFloat(value >> 16) / 255
+      let green = CGFloat((value >> 8) & 255) / 255
+      let blue = CGFloat(value & 255) / 255
+      return UIColor(red: red, green: green, blue: blue, alpha: 1).cgColor
     }
     housing.startPoint = CGPoint(x: 0.3, y: 0)
     housing.endPoint = CGPoint(x: 0.65, y: 1)

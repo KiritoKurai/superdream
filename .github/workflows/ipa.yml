@@ -28,7 +28,9 @@ jobs:
           set -eu
           xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/DD" \
-            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-scope-threshold=20000000 -Xfrontend -solver-memory-threshold=4000000000' \
+            -IDEBuildingContinueBuildingAfterErrors=YES build
       - name: Package the IPA
         run: |
           set -eu
