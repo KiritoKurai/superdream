@@ -8,17 +8,10 @@ import UniformTypeIdentifiers
 
   override func viewDidLoad() {
     super.viewDidLoad()
-    if #available(iOS 27.1, *) {
-      view.addInteraction(UIHingeInteraction { [weak self] _, _ in self?.view.setNeedsLayout() })
-    }
   }
 
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
-    if #available(iOS 27.1, *) {
-      let fold = view.reservedRegions(kind: .division).first.map { view.convert($0.frame, to: nil) }
-      if rootView.layout.fold != fold { rootView.layout.fold = fold }
-    }
   }
 }
 

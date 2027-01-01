@@ -327,9 +327,6 @@ final class GameController: UIViewController, UIAdaptivePresentationControllerDe
         touch.pilot.answer()  // Nothing native is listening. Never a dead end.
       }
     }
-    if #available(iOS 27.1, *) {
-      view.addInteraction(UIHingeInteraction { [weak self] _, _ in self?.view.setNeedsLayout() })
-    }
     let center = NotificationCenter.default
     center.addObserver(
       self, selector: #selector(pause), name: UIApplication.willResignActiveNotification,
@@ -568,7 +565,6 @@ final class GameController: UIViewController, UIAdaptivePresentationControllerDe
     super.viewDidLayoutSubviews()
     guard let game else { return }
     var hinge: CGRect?
-    if #available(iOS 27.1, *) { hinge = view.reservedRegions(kind: .division).first?.frame }
     #if DEBUG
       let args = ProcessInfo.processInfo.arguments
       if args.contains("-Book") {

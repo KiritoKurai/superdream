@@ -89,9 +89,6 @@ final class HoloShelf: UIViewController, UIDocumentPickerDelegate, SaveShelf {
 
   override func viewDidLoad() {
     super.viewDidLoad()
-    if #available(iOS 27.1, *) {
-      view.addInteraction(UIHingeInteraction { [weak self] _, _ in self?.view.setNeedsLayout() })
-    }
     overrideUserInterfaceStyle = .dark
     navigationController?.setNavigationBarHidden(true, animated: false)
     navigationController?.view.backgroundColor = .clear

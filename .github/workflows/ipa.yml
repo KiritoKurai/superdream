@@ -1,16 +1,16 @@
-name: Unsigned IPA
+name: Unsigned IPA (Xcode 26)
 on:
   push:
-    branches: [idroid-ipa]
+    branches: [idroid-ipa-xcode26]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   ipa:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:

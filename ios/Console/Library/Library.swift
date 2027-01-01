@@ -269,9 +269,6 @@ final class Shelf: UIViewController, UITableViewDataSource, UITableViewDelegate,
         self.dismiss(animated: true, completion: self.closed)
       }, for: .touchUpInside)
     addButton.addAction(UIAction { [weak self] _ in self?.pick() }, for: .touchUpInside)
-    if #available(iOS 27.1, *) {
-      view.addInteraction(UIHingeInteraction { [weak self] _, _ in self?.view.setNeedsLayout() })
-    }
     reload(slot: current)
   }
   private func reload(slot: String?) {
@@ -293,7 +290,6 @@ final class Shelf: UIViewController, UITableViewDataSource, UITableViewDelegate,
     var bounds = safe.insetBy(dx: min(28, safe.width * 0.043), dy: 8)
     var theater = bounds
     var hinge: CGRect?
-    if #available(iOS 27.1, *) { hinge = view.reservedRegions(kind: .division).first?.frame }
     let wide = hinge.map { $0.height > $0.width } ?? (safe.width > safe.height * 1.09)
     if wide {
       let split = hinge?.minX ?? (bounds.minX + bounds.width * 0.44)

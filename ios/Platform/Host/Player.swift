@@ -505,7 +505,6 @@ public enum GameAudioSession {
         .intersection(safeAreaLayoutGuide.layoutFrame)
         guard !safe.isEmpty else { return }
         var division: CGRect?
-        if #available(iOS 27.1, *) { division = reservedRegions(kind: .division).first?.frame }
         #if DEBUG
           if CommandLine.arguments.contains("-Book") {
             division = CGRect(x: bounds.midX - 8, y: 0, width: 16, height: bounds.height)
