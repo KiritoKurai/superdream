@@ -34,7 +34,8 @@ extension BattleBeat {
         let plant = cue.envelope(.hit, 19, 22, 23, 30)
         let strain = rear * sin(0.14 * (t - 82))
         let drive = set * (1 - smooth(hit, 8, 21))
-        p.position += forward * (0.23 * drive - 0.12 * load + 0.12 * chop - 0.07 * rear)
+        let advance37: Float = 0.23 * drive - 0.12 * load + 0.12 * chop - 0.07 * rear
+        p.position += forward * advance37
         p.position += left * side * (0.067 * hop - 0.058 * rear + 0.076 * chop)
         p.yaw += side * (0.34 * load - 0.27 * stamp + 0.23 * rear - 0.29 * chop)
         p.tilt += 0.19 * load - 0.24 * hop + 0.23 * stamp - 0.083 * rear + 0.018 * strain
@@ -88,7 +89,8 @@ extension BattleBeat {
         let face = cue.envelope(.announce, 66, 89, 140, 177)
         let push = face * sin((age - 82) * .pi / 19)
         let release = skipArc(age, 152, 23)
-        p.position += forward * (0.21 * sweep - 0.115 * wind + 0.11 * face - 0.032 * push)
+        let advance91: Float = 0.21 * sweep - 0.115 * wind + 0.11 * face - 0.032 * push
+        p.position += forward * advance91
         p.position += left * side * (0.12 * wind - 0.14 * sweep + 0.044 * push)
         p.yaw += side * (0.83 * wind - 1.09 * sweep + 0.22 * face + 0.083 * push)
         p.tilt += 0.21 * wind - 0.18 * turn + 0.17 * set + 0.10 * face - 0.09 * release

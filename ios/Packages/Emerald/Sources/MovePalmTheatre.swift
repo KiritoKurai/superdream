@@ -60,7 +60,8 @@ extension BattleBeat {
     let reach = timeline.envelope(.announce, 59, 76, 79, 95)
     let tuck = timeline.envelope(.announce, 78, 96, 99, 122)
     let wait = timeline.envelope(.announce, 92, 115, 158, 202)
-    p.position += forward * (-0.12 * coil + 0.29 * reach - 0.085 * tuck + 0.06 * wait)
+    let advance63: Float = -0.12 * coil + 0.29 * reach - 0.085 * tuck + 0.06 * wait
+    p.position += forward * advance63
     p.position += V2(-forward.y, forward.x) * (0.13 * coil + 0.071 * reach)
     p.tilt += 0.23 * coil + 0.31 * reach - 0.12 * tuck + 0.18 * wait
     p.yaw += 0.54 * coil - 0.29 * reach + 0.26 * tuck + 0.14 * wait

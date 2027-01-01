@@ -125,7 +125,8 @@ extension BattleBeat {
       let cut = gesture(t, 43, 52, 68, 107)
       let stare = gesture(t, 58, 80, 132, 183)
       let lock = tormentGrip(t)
-      p.position += f * (0.23 * cut - 0.11 * coil + 0.05 * stare + 0.065 * lock)
+      let advance128: Float = 0.23 * cut - 0.11 * coil + 0.05 * stare + 0.065 * lock
+      p.position += f * advance128
       p.yaw += 0.72 * coil - 0.49 * cut + 0.19 * lock
       p.action.x += 0.21 * coil + 0.11 * stare
       p.action.y += 0.68 * cut

@@ -56,7 +56,8 @@ extension BattleBeat {
         let leap = 4 * u * (1 - u) * cue.wind
         let stamp = clock.envelope(.announce, 39, 52, 55, 78) * cue.wind
         let drive = step * cue.wind
-        p.position += forward * (0.24 * drive - 0.12 * load - 0.21 * pull - 0.12 * catchWeight)
+        let advance59: Float = 0.24 * drive - 0.12 * load - 0.21 * pull - 0.12 * catchWeight
+        p.position += forward * advance59
         p.yaw += 0.34 * load - 0.23 * drive + 0.39 * pull - 0.12 * rise
         let lean = 0.17 * load + 0.28 * stamp + (0.12 + 0.04 * breath) * hold
         p.tilt += lean - 0.18 * leap

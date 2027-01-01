@@ -564,7 +564,9 @@ private struct DrakePath {
       for j in 0..<fine {
         let t = Float(j) / Float(fine), t2 = t * t, t3 = t2 * t
         let a = q * 2 + (r - p) * t
-        let b = (p * 2 - q * 5 + r * 4 - s) * t2 + (q * 3 - p - r * 3 + s) * t3
+        let b2: V = p * 2 - q * 5 + r * 4 - s
+        let b3: V = q * 3 - p - r * 3 + s
+        let b: V = b2 * t2 + b3 * t3
         points.append((a + b) * 0.5)
       }
     }

@@ -73,7 +73,8 @@ extension BattleBeat {
         let tug = clock.envelope(.hit, 1, 9, 11, 23)
         let catchBack = clock.envelope(.hit, 23, 28, 29, 37)
         let swallow = clock.envelope(.hit, 27, 31, 32, 37)
-        p.position += forward * (0.28 * reach - 0.16 * draw - 0.14 * tug - 0.09 * catchBack)
+        let advance76: Float = 0.28 * reach - 0.16 * draw - 0.14 * tug - 0.09 * catchBack
+        p.position += forward * advance76
         p.tilt += -0.21 * inhale + 0.27 * reach - 0.22 * draw - 0.29 * tug + 0.17 * swallow
         p.yaw += 0.18 * reach - 0.27 * draw
         p.action.y += 0.42 * reach + 0.36 * tug
@@ -225,7 +226,9 @@ extension BattleInk {
           var point = mouth + (pillow - mouth) * travel
           point += flank * (0.29 * bow + 0.34 * sin(angle))
           point += axis * (0.24 * (1 - cos(angle)))
-          point += up * (0.35 * (u - bow) + 0.054 * sin(8 * u - beat.running * 0.09))
+          let wave: Float = 0.054 * sin(8 * u - beat.running * 0.09)
+          let climb: Float = 0.35 * (u - bow) + wave
+          point += up * climb
           path.append(point)
           widths.append(vertical * (0.058 + 0.107 * f) * sin(.pi * f))
         }

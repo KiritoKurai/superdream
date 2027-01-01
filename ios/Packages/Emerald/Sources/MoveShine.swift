@@ -999,7 +999,10 @@ extension BattleInk {
         let u = i % 2 == 0 ? smooth(t, 110 + 3.2 * k, 150 + 3.2 * k) : 0
         var n = outward * -1 + up * 0.5
         n += (way.facing - spoke * 0.34 - n) * wheel
-        n += (normalize(up * 0.75 + view * 0.45 + near * 0.35 * sin(0.11 * t + k)) - n) * u
+        let nearAmount: Float = 0.35 * sin(0.11 * t + k)
+        let turned: V = up * 0.75 + view * 0.45 + near * nearAmount
+        let toward: V = normalize(turned) - n
+        n += toward * u
         l.face = n
         l.curl = 0.30 - 0.12 * wheel + 0.05 * sin(t * 0.11 + k)
         // Unroll from a tight bud.

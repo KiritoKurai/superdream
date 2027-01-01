@@ -292,7 +292,10 @@ extension BattleInk {
         let key = max(0, dot(n, sun)) * (0.35 + 0.65 * high)
         var rgb = V(0.038, 0.044, 0.085) + V(0.095, 0.108, 0.150) * high + V(0.30, 0.32, 0.36) * key
         rgb *= 0.49 + 0.51 * f
-        rgb += V(0.80, 0.70, 1) * (lit * (0.30 + 0.70 * (1 - high)) * (0.45 + 0.55 * f))
+        let litA: Float = 0.30 + 0.70 * (1 - high)
+        let litB: Float = 0.45 + 0.55 * f
+        let litAmount: Float = lit * litA * litB
+        rgb += V(0.80, 0.70, 1) * litAmount
         row.append(Vertex(position: q, color: C(rgb, alpha * smooth(facing, 0.02, 0.50))))
       }
       if j > 0 {

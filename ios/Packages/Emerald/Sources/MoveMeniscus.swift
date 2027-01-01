@@ -161,7 +161,10 @@ extension BattleInk {
       let spread = (1 - f) * (0.23 + 0.22 * sin(.pi * u))
       let end = cheek - axis * (0.19 * (1 - smooth(m.h, 0, 4 + f * 3)))
       var p = lip + (end - lip) * drift + right * (beat.side * spread * u)
-      p += up * (0.16 * sin(.pi * u) + (0.28 - f * 0.20 + 0.052 * bob) * u)
+      let liftA: Float = 0.16 * sin(.pi * u)
+      let liftB: Float = (0.28 - f * 0.20 + 0.052 * bob) * u
+      let liftAmount: Float = liftA + liftB
+      p += up * liftAmount
       let squash = smooth(pop, -2, 1) * m.seal
       let size: Float = i == 1 ? 0.211 : i == 0 ? 0.148 : 0.107
       let r = size * smooth(m.t, start, start + 14) * m.weight
